@@ -1,0 +1,199 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Watch Roll palette */
+  --wr-bg: #f7f4ef;
+  --wr-bg2: #f0ece5;
+  --wr-bg3: #e8e3da;
+  --wr-surface: #e2ddd4;
+  --wr-surface2: #d8d2c8;
+  --wr-border: rgba(60, 45, 30, 0.1);
+  --wr-border-s: rgba(60, 45, 30, 0.18);
+  --wr-border-act: rgba(160, 100, 30, 0.45);
+  --wr-text: #2a2118;
+  --wr-text-mid: #6b5f52;
+  --wr-text-dim: #9e9186;
+  --wr-amber: #a06828;
+  --wr-amber-lt: #c48530;
+  --wr-amber-dk: #7a4e18;
+
+  /* Shadcn overrides */
+  --background: oklch(0.968 0.006 85);
+  --foreground: oklch(0.22 0.02 50);
+  --card: oklch(0.962 0.005 85);
+  --card-foreground: oklch(0.22 0.02 50);
+  --popover: oklch(0.968 0.006 85);
+  --popover-foreground: oklch(0.22 0.02 50);
+  --primary: oklch(0.48 0.12 55);
+  --primary-foreground: oklch(0.968 0.006 85);
+  --secondary: oklch(0.92 0.01 85);
+  --secondary-foreground: oklch(0.22 0.02 50);
+  --muted: oklch(0.92 0.01 85);
+  --muted-foreground: oklch(0.55 0.03 50);
+  --accent: oklch(0.92 0.01 85);
+  --accent-foreground: oklch(0.22 0.02 50);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.577 0.245 27.325);
+  --border: oklch(0.88 0.01 85);
+  --input: oklch(0.88 0.01 85);
+  --ring: oklch(0.48 0.12 55);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --radius: 0.25rem;
+  --sidebar: oklch(0.962 0.005 85);
+  --sidebar-foreground: oklch(0.22 0.02 50);
+  --sidebar-primary: oklch(0.48 0.12 55);
+  --sidebar-primary-foreground: oklch(0.968 0.006 85);
+  --sidebar-accent: oklch(0.92 0.01 85);
+  --sidebar-accent-foreground: oklch(0.22 0.02 50);
+  --sidebar-border: oklch(0.88 0.01 85);
+  --sidebar-ring: oklch(0.48 0.12 55);
+}
+
+@theme inline {
+  --font-sans: var(--font-barlow), 'Barlow', system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback', monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Custom colors for Watch Roll */
+  --color-wr-bg: var(--wr-bg);
+  --color-wr-bg2: var(--wr-bg2);
+  --color-wr-bg3: var(--wr-bg3);
+  --color-wr-surface: var(--wr-surface);
+  --color-wr-surface2: var(--wr-surface2);
+  --color-wr-border: var(--wr-border);
+  --color-wr-border-s: var(--wr-border-s);
+  --color-wr-border-act: var(--wr-border-act);
+  --color-wr-text: var(--wr-text);
+  --color-wr-text-mid: var(--wr-text-mid);
+  --color-wr-text-dim: var(--wr-text-dim);
+  --color-wr-amber: var(--wr-amber);
+  --color-wr-amber-lt: var(--wr-amber-lt);
+  --color-wr-amber-dk: var(--wr-amber-dk);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-wr-bg text-wr-text;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Noise texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Animations */
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes winFlash {
+  0% { border-color: var(--wr-border); }
+  40% { border-color: var(--wr-border-act); background: #ede5d8; box-shadow: 0 0 0 1px rgba(160,100,30,.2); }
+  100% { border-color: rgba(160,100,30,.22); background: #ede8e0; }
+}
+
+@keyframes loseFade {
+  to { opacity: 0.2; filter: grayscale(1); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes flipIn {
+  0% { transform: perspective(700px) rotateY(65deg) scale(0.9); opacity: 0; }
+  100% { transform: perspective(700px) rotateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes flyR {
+  to { transform: translateX(150%) rotate(18deg); opacity: 0; }
+}
+
+@keyframes flyL {
+  to { transform: translateX(-150%) rotate(-18deg); opacity: 0; }
+}
+
+.animate-shimmer {
+  animation: shimmer 1.5s infinite;
+}
+
+.animate-win-flash {
+  animation: winFlash 0.5s ease forwards;
+}
+
+.animate-lose-fade {
+  animation: loseFade 0.42s ease forwards;
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.6s ease both;
+}
+
+.animate-flip-in {
+  animation: flipIn 0.44s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.animate-fly-right {
+  animation: flyR 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.animate-fly-left {
+  animation: flyL 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
